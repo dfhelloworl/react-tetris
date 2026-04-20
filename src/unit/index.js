@@ -58,6 +58,19 @@ const unit = {
       })
     ));
   },
+  getGhostXy(cur, matrix) { // 计算幽灵方块的落底位置
+    if (!cur) {
+      return null;
+    }
+    const shape = cur.shape;
+    let xy = cur.xy;
+    let nextXy = [xy.get(0) + 1, xy.get(1)];
+    while (unit.want({ shape, xy: nextXy }, matrix)) {
+      xy = nextXy;
+      nextXy = [xy[0] + 1, xy[1]];
+    }
+    return xy;
+  },
   isClear(matrix) { // 是否达到消除状态
     const clearLines = [];
     matrix.forEach((m, k) => {
