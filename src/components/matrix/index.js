@@ -4,7 +4,7 @@ import classnames from 'classnames';
 import propTypes from 'prop-types';
 
 import style from './index.less';
-import { isClear, want } from '../../unit/';
+import { isClear, want, getGhostXy } from '../../unit/';
 import { fillLine, blankLine } from '../../unit/const';
 import states from '../../control/states';
 
@@ -50,19 +50,6 @@ export default class Matrix extends React.Component {
     ) || this.state.clearLines
     || this.state.isOver;
   }
-  getGhostXy(cur, matrix) {
-    if (!cur) {
-      return null;
-    }
-    const shape = cur.shape;
-    let xy = cur.xy;
-    let nextXy = [xy.get(0) + 1, xy.get(1)];
-    while (want({ shape, xy: nextXy }, matrix)) {
-      xy = List(nextXy);
-      nextXy = [xy.get(0) + 1, xy.get(1)];
-    }
-    return xy;
-  }
   getResult(props = this.props) {
     const cur = props.cur;
     const shape = cur && cur.shape;
@@ -90,20 +77,20 @@ export default class Matrix extends React.Component {
     } else if (shape) {
       // 先渲染幽灵方块
       if (ghostPiece) {
-        const ghostXy = this.getGhostXy(cur, matrix);
-        if (ghostXy && !immutable.is(ghostXy, xy)) {
-          const rowDiff = ghostXy.get(0) - xy.get(0);
+        const ghostXy = getGhostXy(cur, matrix);
+        if (ghostXy && !immutable.is(List(ghostXy), xy)) {
+          const rowDiff = ghostXy[0] - xy.get(0);
           // 如果只差 1 格，只显示底边（最底行）
           if (rowDiff === 1) {
             const lastRowIndex = shape.size - 1;
             const lastRow = shape.get(lastRowIndex);
             lastRow.forEach((n, k2) => {
-              if (n && ghostXy.get(0) + lastRowIndex >= 0) {
-                let line = matrix.get(ghostXy.get(0) + lastRowIndex);
-                const pos = ghostXy.get(1) + k2;
+              if (n && ghostXy[0] + lastRowIndex >= 0) {
+                let line = matrix.get(ghostXy[0] + lastRowIndex);
+                const pos = ghostXy[1] + k2;
                 if (line.get(pos) === 0) {
                   line = line.set(pos, 3);
-                  matrix = matrix.set(ghostXy.get(0) + lastRowIndex, line);
+                  matrix = matrix.set(ghostXy[0] + lastRowIndex, line);
                 }
               }
             });
@@ -111,12 +98,12 @@ export default class Matrix extends React.Component {
             // 正常显示整个幽灵方块
             shape.forEach((m, k1) => (
               m.forEach((n, k2) => {
-                if (n && ghostXy.get(0) + k1 >= 0) {
-                  let line = matrix.get(ghostXy.get(0) + k1);
-                  const pos = ghostXy.get(1) + k2;
+                if (n && ghostXy[0] + k1 >= 0) {
+                  let line = matrix.get(ghostXy[0] + k1);
+                  const pos = ghostXy[1] + k2;
                   if (line.get(pos) === 0) {
                     line = line.set(pos, 3);
-                    matrix = matrix.set(ghostXy.get(0) + k1, line);
+                    matrix = matrix.set(ghostXy[0] + k1, line);
                   }
                 }
               })
