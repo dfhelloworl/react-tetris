@@ -92,18 +92,36 @@ export default class Matrix extends React.Component {
       if (ghostPiece) {
         const ghostXy = this.getGhostXy(cur, matrix);
         if (ghostXy && !immutable.is(ghostXy, xy)) {
-          shape.forEach((m, k1) => (
-            m.forEach((n, k2) => {
-              if (n && ghostXy.get(0) + k1 >= 0) {
-                let line = matrix.get(ghostXy.get(0) + k1);
+          const rowDiff = ghostXy.get(0) - xy.get(0);
+          // 如果只差 1 格，只显示底边（最底行）
+          if (rowDiff === 1) {
+            const lastRowIndex = shape.size - 1;
+            const lastRow = shape.get(lastRowIndex);
+            lastRow.forEach((n, k2) => {
+              if (n && ghostXy.get(0) + lastRowIndex >= 0) {
+                let line = matrix.get(ghostXy.get(0) + lastRowIndex);
                 const pos = ghostXy.get(1) + k2;
                 if (line.get(pos) === 0) {
                   line = line.set(pos, 3);
-                  matrix = matrix.set(ghostXy.get(0) + k1, line);
+                  matrix = matrix.set(ghostXy.get(0) + lastRowIndex, line);
                 }
               }
-            })
-          ));
+            });
+          } else {
+            // 正常显示整个幽灵方块
+            shape.forEach((m, k1) => (
+              m.forEach((n, k2) => {
+                if (n && ghostXy.get(0) + k1 >= 0) {
+                  let line = matrix.get(ghostXy.get(0) + k1);
+                  const pos = ghostXy.get(1) + k2;
+                  if (line.get(pos) === 0) {
+                    line = line.set(pos, 3);
+                    matrix = matrix.set(ghostXy.get(0) + k1, line);
+                  }
+                }
+              })
+            ));
+          }
         }
       }
       // 再渲染当前方块
