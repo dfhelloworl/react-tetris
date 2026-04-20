@@ -108,6 +108,13 @@ function focus(data) {
   };
 }
 
+function ghostPiece(data) {
+  return {
+    type: reducerType.GHOST_PIECE,
+    data,
+  };
+}
+
 export default {
   nextBlock,
   moveBlock,
@@ -125,4 +132,5 @@ export default {
   keyboard,
   music,
   focus,
+  ghostPiece,
 };

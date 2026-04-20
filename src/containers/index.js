@@ -95,6 +95,7 @@ class App extends React.Component {
                 matrix={this.props.matrix}
                 cur={this.props.cur}
                 reset={this.props.reset}
+                ghostPiece={this.props.ghostPiece}
               />
               <Logo cur={!!this.props.cur} reset={this.props.reset} />
               <div className={style.state}>
@@ -140,6 +141,7 @@ App.propTypes = {
   reset: propTypes.bool.isRequired,
   drop: propTypes.bool.isRequired,
   keyboard: propTypes.object.isRequired,
+  ghostPiece: propTypes.bool.isRequired,
 };
 
 const mapStateToProps = (state) => ({
@@ -157,6 +159,7 @@ const mapStateToProps = (state) => ({
   reset: state.get('reset'),
   drop: state.get('drop'),
   keyboard: state.get('keyboard'),
+  ghostPiece: state.get('ghostPiece'),
 });
 
 export default connect(mapStateToProps)(App);

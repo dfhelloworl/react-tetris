@@ -4,7 +4,7 @@ import classnames from 'classnames';
 import propTypes from 'prop-types';
 
 import style from './index.less';
-import { isClear } from '../../unit/';
+import { isClear, want } from '../../unit/';
 import { fillLine, blankLine } from '../../unit/const';
 import states from '../../control/states';
 
@@ -45,14 +45,29 @@ export default class Matrix extends React.Component {
       immutable.is(
         (nextProps.cur && nextProps.cur.xy),
         (props.cur && props.cur.xy)
-      )
+      ) &&
+      nextProps.ghostPiece === props.ghostPiece
     ) || this.state.clearLines
     || this.state.isOver;
+  }
+  getGhostXy(cur, matrix) {
+    if (!cur) {
+      return null;
+    }
+    const shape = cur.shape;
+    let xy = cur.xy;
+    let nextXy = [xy.get(0) + 1, xy.get(1)];
+    while (want({ shape, xy: nextXy }, matrix)) {
+      xy = List(nextXy);
+      nextXy = [xy.get(0) + 1, xy.get(1)];
+    }
+    return xy;
   }
   getResult(props = this.props) {
     const cur = props.cur;
     const shape = cur && cur.shape;
     const xy = cur && cur.xy;
+    const ghostPiece = props.ghostPiece;
 
     let matrix = props.matrix;
     const clearLines = this.state.clearLines;
@@ -73,6 +88,25 @@ export default class Matrix extends React.Component {
         ]));
       });
     } else if (shape) {
+      // 先渲染幽灵方块
+      if (ghostPiece) {
+        const ghostXy = this.getGhostXy(cur, matrix);
+        if (ghostXy && !immutable.is(ghostXy, xy)) {
+          shape.forEach((m, k1) => (
+            m.forEach((n, k2) => {
+              if (n && ghostXy.get(0) + k1 >= 0) {
+                let line = matrix.get(ghostXy.get(0) + k1);
+                const pos = ghostXy.get(1) + k2;
+                if (line.get(pos) === 0) {
+                  line = line.set(pos, 3);
+                  matrix = matrix.set(ghostXy.get(0) + k1, line);
+                }
+              }
+            })
+          ));
+        }
+      }
+      // 再渲染当前方块
       shape.forEach((m, k1) => (
         m.forEach((n, k2) => {
           if (n && xy.get(0) + k1 >= 0) { // 竖坐标可以为负
@@ -156,6 +190,7 @@ export default class Matrix extends React.Component {
                 className={classnames({
                   c: e === 1,
                   d: e === 2,
+                  g: e === 3,
                 })}
                 key={k2}
               />)
@@ -171,4 +206,5 @@ Matrix.propTypes = {
   matrix: propTypes.object.isRequired,
   cur: propTypes.object,
   reset: propTypes.bool.isRequired,
+  ghostPiece: propTypes.bool.isRequired,
 };

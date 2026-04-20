@@ -92,6 +92,12 @@
       "fr": "Réinitialiser",
       "fa": "ریست"
     },
+    "ghostPiece": {
+      "cn": "幽灵",
+      "en": "Ghost",
+      "fr": "Fantôme",
+      "fa": "روح"
+    },
     "rotation": {
       "cn": "旋转",
       "en": "Rotation",
