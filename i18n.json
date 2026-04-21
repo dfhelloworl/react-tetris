@@ -127,6 +127,60 @@
       "en": "Drop",
       "fr": "Tomber",
       "fa": "سقوط"
+    },
+    "leaderboard": {
+      "cn": "本地排行榜",
+      "en": "Leaderboard",
+      "fr": "Classement",
+      "fa": "رتبه‌بندی"
+    },
+    "newRecord": {
+      "cn": "🎉 新纪录！",
+      "en": "🎉 New Record!",
+      "fr": "🎉 Nouveau Record!",
+      "fa": "🎉 رکورد جدید!"
+    },
+    "enterNickname": {
+      "cn": "输入昵称",
+      "en": "Enter nickname",
+      "fr": "Entrez le pseudo",
+      "fa": "نام مستعار را وارد کنید"
+    },
+    "save": {
+      "cn": "保存",
+      "en": "Save",
+      "fr": "Enregistrer",
+      "fa": "ذخیره"
+    },
+    "close": {
+      "cn": "关闭",
+      "en": "Close",
+      "fr": "Fermer",
+      "fa": "بستن"
+    },
+    "noRecords": {
+      "cn": "暂无记录",
+      "en": "No records yet",
+      "fr": "Aucun enregistrement",
+      "fa": "هنوز رکوردی وجود ندارد"
+    },
+    "nickname": {
+      "cn": "昵称",
+      "en": "Nickname",
+      "fr": "Pseudo",
+      "fa": "نام مستعار"
+    },
+    "duration": {
+      "cn": "时长",
+      "en": "Duration",
+      "fr": "Durée",
+      "fa": "مدت زمان"
+    },
+    "date": {
+      "cn": "日期",
+      "en": "Date",
+      "fr": "Date",
+      "fa": "تاریخ"
     }
   }
 }

@@ -15,6 +15,7 @@ import Point from '../components/point';
 import Logo from '../components/logo';
 import Keyboard from '../components/keyboard';
 import Guide from '../components/guide';
+import Leaderboard from '../components/leaderboard';
 
 import { transform, lastRecord, speeds, i18n, lan } from '../unit/const';
 import { visibilityChangeEvent, isFocus } from '../unit/';
@@ -26,7 +27,12 @@ class App extends React.Component {
     this.state = {
       w: document.documentElement.clientWidth,
       h: document.documentElement.clientHeight,
+      showLeaderboard: false,
+      lastGamePoints: 0,
+      lastGameLines: 0,
+      lastGameDuration: 0,
     };
+    this.handleLeaderboardClose = this.handleLeaderboardClose.bind(this);
   }
   componentWillMount() {
     window.addEventListener('resize', this.resize.bind(this), true);
@@ -53,11 +59,24 @@ class App extends React.Component {
       states.overStart();
     }
   }
+  componentWillReceiveProps(nextProps) {
+    if (!this.props.reset && nextProps.reset && nextProps.cur) {
+      this.setState({
+        showLeaderboard: true,
+        lastGamePoints: nextProps.points,
+        lastGameLines: nextProps.clearLines,
+        lastGameDuration: states.getDuration(),
+      });
+    }
+  }
   resize() {
     this.setState({
       w: document.documentElement.clientWidth,
       h: document.documentElement.clientHeight,
     });
+  }
+  handleLeaderboardClose() {
+    this.setState({ showLeaderboard: false });
   }
   render() {
     let filling = 0;
@@ -120,6 +139,13 @@ class App extends React.Component {
         </div>
         <Keyboard filling={filling} keyboard={this.props.keyboard} />
         <Guide />
+        <Leaderboard
+          visible={this.state.showLeaderboard}
+          points={this.state.lastGamePoints}
+          clearLines={this.state.lastGameLines}
+          duration={this.state.lastGameDuration}
+          onClose={this.handleLeaderboardClose}
+        />
       </div>
     );
   }
