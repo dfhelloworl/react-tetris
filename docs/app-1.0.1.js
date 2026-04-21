@@ -36146,20 +36146,50 @@
 	
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 	
-	function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
-	
 	function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 	
 	function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
 	
 	function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 	
+	function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
+	
 	var MAX_RECORDS = 10;
+	
+	var compareRecords = function compareRecords(a, b) {
+	  if (a.points !== b.points) {
+	    return b.points - a.points;
+	  }
+	  if (a.lines !== b.lines) {
+	    return b.lines - a.lines;
+	  }
+	  if (a.duration !== b.duration) {
+	    return a.duration - b.duration;
+	  }
+	  return b.date - a.date;
+	};
+	
+	var sortLeaderboard = function sortLeaderboard(leaderboard) {
+	  return [].concat(_toConsumableArray(leaderboard)).sort(compareRecords);
+	};
+	
+	var findInsertIndex = function findInsertIndex(leaderboard, newRecord) {
+	  for (var i = 0; i < leaderboard.length; i++) {
+	    if (compareRecords(newRecord, leaderboard[i]) < 0) {
+	      return i;
+	    }
+	  }
+	  return leaderboard.length;
+	};
 	
 	var getLeaderboard = function getLeaderboard() {
 	  try {
 	    var data = localStorage.getItem(_const.LeaderboardKey);
-	    return data ? JSON.parse(data) : [];
+	    if (!data) {
+	      return [];
+	    }
+	    var leaderboard = JSON.parse(data);
+	    return sortLeaderboard(leaderboard);
 	  } catch (e) {
 	    return [];
 	  }
@@ -36225,24 +36255,23 @@
 	    value: function checkNewRecord() {
 	      var _props = this.props,
 	          points = _props.points,
-	          clearLines = _props.clearLines;
+	          clearLines = _props.clearLines,
+	          duration = _props.duration;
 	
 	      if (points === 0 && clearLines === 0) {
 	        return;
 	      }
 	
 	      var leaderboard = getLeaderboard();
-	      var insertIndex = leaderboard.findIndex(function (r) {
-	        return r.points < points;
-	      });
-	      if (insertIndex === -1) {
-	        if (leaderboard.length < MAX_RECORDS) {
-	          this.setState({
-	            showInput: true,
-	            newRecordIndex: leaderboard.length
-	          });
-	        }
-	      } else {
+	      var newRecord = {
+	        points: points,
+	        lines: clearLines,
+	        duration: duration,
+	        date: Date.now()
+	      };
+	
+	      var insertIndex = findInsertIndex(leaderboard, newRecord);
+	      if (insertIndex < MAX_RECORDS) {
 	        this.setState({
 	          showInput: true,
 	          newRecordIndex: insertIndex
@@ -36279,14 +36308,8 @@
 	      };
 	
 	      var newLeaderboard = [].concat(_toConsumableArray(leaderboard));
-	      var insertIndex = newLeaderboard.findIndex(function (r) {
-	        return r.points < points;
-	      });
-	      if (insertIndex === -1) {
-	        newLeaderboard.push(newRecord);
-	      } else {
-	        newLeaderboard.splice(insertIndex, 0, newRecord);
-	      }
+	      var insertIndex = findInsertIndex(newLeaderboard, newRecord);
+	      newLeaderboard.splice(insertIndex, 0, newRecord);
 	
 	      if (newLeaderboard.length > MAX_RECORDS) {
 	        newLeaderboard = newLeaderboard.slice(0, MAX_RECORDS);
