@@ -181,6 +181,54 @@
       "en": "Date",
       "fr": "Date",
       "fa": "تاریخ"
+    },
+    "sortBy": {
+      "cn": "排序",
+      "en": "Sort by",
+      "fr": "Trier par",
+      "fa": "مرتب‌سازی بر اساس"
+    },
+    "sortByPoints": {
+      "cn": "得分",
+      "en": "Points",
+      "fr": "Score",
+      "fa": "امتیاز"
+    },
+    "sortByLines": {
+      "cn": "行数",
+      "en": "Lines",
+      "fr": "Lignes",
+      "fa": "خطوط"
+    },
+    "sortByDuration": {
+      "cn": "时间",
+      "en": "Time",
+      "fr": "Temps",
+      "fa": "زمان"
+    },
+    "clear": {
+      "cn": "清空",
+      "en": "Clear",
+      "fr": "Effacer",
+      "fa": "پاک کردن"
+    },
+    "confirmClear": {
+      "cn": "确定要清空排行榜吗？",
+      "en": "Are you sure you want to clear the leaderboard?",
+      "fr": "Êtes-vous sûr de vouloir effacer le classement?",
+      "fa": "آیا مطمئن هستید که می‌خواهید رتبه‌بندی را پاک کنید؟"
+    },
+    "confirm": {
+      "cn": "确定",
+      "en": "Confirm",
+      "fr": "Confirmer",
+      "fa": "تأیید"
+    },
+    "cancel": {
+      "cn": "取消",
+      "en": "Cancel",
+      "fr": "Annuler",
+      "fa": "لغو"
     }
   }
 }

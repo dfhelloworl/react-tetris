@@ -28232,7 +28232,7 @@
 /* 216 */
 /***/ (function(module, exports) {
 
-	module.exports = {"lan":["cn","en","fr","fa"],"default":"cn","data":{"title":{"cn":"俄罗斯方块","en":"T E T R I S","fr":"T E T R I S","fa":"خانه سازی"},"github":{"cn":"GitHub","en":"GitHub","fr":"GitHub","fa":"گیت‌هاب"},"linkTitle":{"cn":"查看源代码","en":"View data source","fr":"Afficher la source des données","fa":"مشاهده سورس پروژه"},"QRCode":{"cn":"二维码","en":"QR code","fr":"QR code","fa":"کیوآر کد"},"titleCenter":{"cn":"俄罗斯方块<br />TETRIS","en":"TETRIS","fr":"TETRIS","fa":"خانه سازی"},"point":{"cn":"得分","en":"Point","fr":"Score","fa":"امتیاز"},"highestScore":{"cn":"最高分","en":"Max","fr":"Max","fa":"حداکثر"},"lastRound":{"cn":"上轮得分","en":"Last Round","fr":"Dernier Tour","fa":"آخرین دور"},"cleans":{"cn":"消除行","en":"Cleans","fr":"Lignes","fa":"پاک کرد"},"level":{"cn":"级别","en":"Level","fr":"Difficulté","fa":"سطح"},"startLine":{"cn":"起始行","en":"Start Line","fr":"Ligne Départ","fa":"خط شروع"},"next":{"cn":"下一个","en":"Next","fr":"Prochain","fa":"بعدی"},"pause":{"cn":"暂停","en":"Pause","fr":"Pause","fa":"مکث"},"sound":{"cn":"音效","en":"Sound","fr":"Sonore","fa":"صدا"},"reset":{"cn":"重玩","en":"Reset","fr":"Réinitialiser","fa":"ریست"},"ghostPiece":{"cn":"幽灵","en":"Ghost","fr":"Fantôme","fa":"روح"},"rotation":{"cn":"旋转","en":"Rotation","fr":"Rotation","fa":"چرخش"},"left":{"cn":"左移","en":"Left","fr":"Gauche","fa":"چپ"},"right":{"cn":"右移","en":"Right","fr":"Droite","fa":"راست"},"down":{"cn":"下移","en":"Down","fr":"Bas","fa":"پایین"},"drop":{"cn":"掉落","en":"Drop","fr":"Tomber","fa":"سقوط"},"leaderboard":{"cn":"本地排行榜","en":"Leaderboard","fr":"Classement","fa":"رتبه‌بندی"},"newRecord":{"cn":"🎉 新纪录！","en":"🎉 New Record!","fr":"🎉 Nouveau Record!","fa":"🎉 رکورد جدید!"},"enterNickname":{"cn":"输入昵称","en":"Enter nickname","fr":"Entrez le pseudo","fa":"نام مستعار را وارد کنید"},"save":{"cn":"保存","en":"Save","fr":"Enregistrer","fa":"ذخیره"},"close":{"cn":"关闭","en":"Close","fr":"Fermer","fa":"بستن"},"noRecords":{"cn":"暂无记录","en":"No records yet","fr":"Aucun enregistrement","fa":"هنوز رکوردی وجود ندارد"},"nickname":{"cn":"昵称","en":"Nickname","fr":"Pseudo","fa":"نام مستعار"},"duration":{"cn":"时长","en":"Duration","fr":"Durée","fa":"مدت زمان"},"date":{"cn":"日期","en":"Date","fr":"Date","fa":"تاریخ"}}}
+	module.exports = {"lan":["cn","en","fr","fa"],"default":"cn","data":{"title":{"cn":"俄罗斯方块","en":"T E T R I S","fr":"T E T R I S","fa":"خانه سازی"},"github":{"cn":"GitHub","en":"GitHub","fr":"GitHub","fa":"گیت‌هاب"},"linkTitle":{"cn":"查看源代码","en":"View data source","fr":"Afficher la source des données","fa":"مشاهده سورس پروژه"},"QRCode":{"cn":"二维码","en":"QR code","fr":"QR code","fa":"کیوآر کد"},"titleCenter":{"cn":"俄罗斯方块<br />TETRIS","en":"TETRIS","fr":"TETRIS","fa":"خانه سازی"},"point":{"cn":"得分","en":"Point","fr":"Score","fa":"امتیاز"},"highestScore":{"cn":"最高分","en":"Max","fr":"Max","fa":"حداکثر"},"lastRound":{"cn":"上轮得分","en":"Last Round","fr":"Dernier Tour","fa":"آخرین دور"},"cleans":{"cn":"消除行","en":"Cleans","fr":"Lignes","fa":"پاک کرد"},"level":{"cn":"级别","en":"Level","fr":"Difficulté","fa":"سطح"},"startLine":{"cn":"起始行","en":"Start Line","fr":"Ligne Départ","fa":"خط شروع"},"next":{"cn":"下一个","en":"Next","fr":"Prochain","fa":"بعدی"},"pause":{"cn":"暂停","en":"Pause","fr":"Pause","fa":"مکث"},"sound":{"cn":"音效","en":"Sound","fr":"Sonore","fa":"صدا"},"reset":{"cn":"重玩","en":"Reset","fr":"Réinitialiser","fa":"ریست"},"ghostPiece":{"cn":"幽灵","en":"Ghost","fr":"Fantôme","fa":"روح"},"rotation":{"cn":"旋转","en":"Rotation","fr":"Rotation","fa":"چرخش"},"left":{"cn":"左移","en":"Left","fr":"Gauche","fa":"چپ"},"right":{"cn":"右移","en":"Right","fr":"Droite","fa":"راست"},"down":{"cn":"下移","en":"Down","fr":"Bas","fa":"پایین"},"drop":{"cn":"掉落","en":"Drop","fr":"Tomber","fa":"سقوط"},"leaderboard":{"cn":"本地排行榜","en":"Leaderboard","fr":"Classement","fa":"رتبه‌بندی"},"newRecord":{"cn":"🎉 新纪录！","en":"🎉 New Record!","fr":"🎉 Nouveau Record!","fa":"🎉 رکورد جدید!"},"enterNickname":{"cn":"输入昵称","en":"Enter nickname","fr":"Entrez le pseudo","fa":"نام مستعار را وارد کنید"},"save":{"cn":"保存","en":"Save","fr":"Enregistrer","fa":"ذخیره"},"close":{"cn":"关闭","en":"Close","fr":"Fermer","fa":"بستن"},"noRecords":{"cn":"暂无记录","en":"No records yet","fr":"Aucun enregistrement","fa":"هنوز رکوردی وجود ندارد"},"nickname":{"cn":"昵称","en":"Nickname","fr":"Pseudo","fa":"نام مستعار"},"duration":{"cn":"时长","en":"Duration","fr":"Durée","fa":"مدت زمان"},"date":{"cn":"日期","en":"Date","fr":"Date","fa":"تاریخ"},"sortBy":{"cn":"排序","en":"Sort by","fr":"Trier par","fa":"مرتب‌سازی بر اساس"},"sortByPoints":{"cn":"得分","en":"Points","fr":"Score","fa":"امتیاز"},"sortByLines":{"cn":"行数","en":"Lines","fr":"Lignes","fa":"خطوط"},"sortByDuration":{"cn":"时间","en":"Time","fr":"Temps","fa":"زمان"},"clear":{"cn":"清空","en":"Clear","fr":"Effacer","fa":"پاک کردن"},"confirmClear":{"cn":"确定要清空排行榜吗？","en":"Are you sure you want to clear the leaderboard?","fr":"Êtes-vous sûr de vouloir effacer le classement?","fa":"آیا مطمئن هستید که می‌خواهید رتبه‌بندی را پاک کنید؟"},"confirm":{"cn":"确定","en":"Confirm","fr":"Confirmer","fa":"تأیید"},"cancel":{"cn":"取消","en":"Cancel","fr":"Annuler","fa":"لغو"}}}
 
 /***/ }),
 /* 217 */
@@ -29656,12 +29656,15 @@
 	    _this.state = {
 	      w: document.documentElement.clientWidth,
 	      h: document.documentElement.clientHeight,
-	      showLeaderboard: false,
+	      showGameLeaderboard: false,
+	      showMenuLeaderboard: false,
 	      lastGamePoints: 0,
 	      lastGameLines: 0,
 	      lastGameDuration: 0
 	    };
-	    _this.handleLeaderboardClose = _this.handleLeaderboardClose.bind(_this);
+	    _this.handleOpenMenuLeaderboard = _this.handleOpenMenuLeaderboard.bind(_this);
+	    _this.handleCloseGameLeaderboard = _this.handleCloseGameLeaderboard.bind(_this);
+	    _this.handleCloseMenuLeaderboard = _this.handleCloseMenuLeaderboard.bind(_this);
 	    return _this;
 	  }
 	
@@ -29702,7 +29705,7 @@
 	    value: function componentWillReceiveProps(nextProps) {
 	      if (!this.props.reset && nextProps.reset && nextProps.cur) {
 	        this.setState({
-	          showLeaderboard: true,
+	          showGameLeaderboard: true,
 	          lastGamePoints: nextProps.points,
 	          lastGameLines: nextProps.clearLines,
 	          lastGameDuration: _states2.default.getDuration()
@@ -29718,9 +29721,19 @@
 	      });
 	    }
 	  }, {
-	    key: 'handleLeaderboardClose',
-	    value: function handleLeaderboardClose() {
-	      this.setState({ showLeaderboard: false });
+	    key: 'handleOpenMenuLeaderboard',
+	    value: function handleOpenMenuLeaderboard() {
+	      this.setState({ showMenuLeaderboard: true });
+	    }
+	  }, {
+	    key: 'handleCloseGameLeaderboard',
+	    value: function handleCloseGameLeaderboard() {
+	      this.setState({ showGameLeaderboard: false });
+	    }
+	  }, {
+	    key: 'handleCloseMenuLeaderboard',
+	    value: function handleCloseMenuLeaderboard() {
+	      this.setState({ showMenuLeaderboard: false });
 	    }
 	  }, {
 	    key: 'render',
@@ -29772,7 +29785,11 @@
 	                reset: this.props.reset,
 	                ghostPiece: this.props.ghostPiece
 	              }),
-	              _react2.default.createElement(_logo2.default, { cur: !!this.props.cur, reset: this.props.reset }),
+	              _react2.default.createElement(_logo2.default, {
+	                cur: !!this.props.cur,
+	                reset: this.props.reset,
+	                onOpenLeaderboard: this.handleOpenMenuLeaderboard
+	              }),
 	              _react2.default.createElement(
 	                'div',
 	                { className: _index2.default.state },
@@ -29812,11 +29829,17 @@
 	        _react2.default.createElement(_keyboard2.default, { filling: filling, keyboard: this.props.keyboard }),
 	        _react2.default.createElement(_guide2.default, null),
 	        _react2.default.createElement(_leaderboard2.default, {
-	          visible: this.state.showLeaderboard,
+	          visible: this.state.showGameLeaderboard,
 	          points: this.state.lastGamePoints,
 	          clearLines: this.state.lastGameLines,
 	          duration: this.state.lastGameDuration,
-	          onClose: this.handleLeaderboardClose
+	          isMenuMode: false,
+	          onClose: this.handleCloseGameLeaderboard
+	        }),
+	        _react2.default.createElement(_leaderboard2.default, {
+	          visible: this.state.showMenuLeaderboard,
+	          isMenuMode: true,
+	          onClose: this.handleCloseMenuLeaderboard
 	        })
 	      );
 	    }
@@ -31626,6 +31649,7 @@
 	      style: _index2.default.r1,
 	      display: 'none'
 	    };
+	    _this.handleLeaderboardClick = _this.handleLeaderboardClick.bind(_this);
 	    return _this;
 	  }
 	
@@ -31763,6 +31787,13 @@
 	      });
 	    }
 	  }, {
+	    key: 'handleLeaderboardClick',
+	    value: function handleLeaderboardClick() {
+	      if (this.props.onOpenLeaderboard) {
+	        this.props.onOpenLeaderboard();
+	      }
+	    }
+	  }, {
 	    key: 'render',
 	    value: function render() {
 	      var _cn;
@@ -31774,7 +31805,15 @@
 	        'div',
 	        { className: _index2.default.logo, style: { display: this.state.display } },
 	        _react2.default.createElement('div', { className: (0, _classnames2.default)((_cn = { bg: true }, _defineProperty(_cn, _index2.default.dragon, true), _defineProperty(_cn, this.state.style, true), _cn)) }),
-	        _react2.default.createElement('p', { dangerouslySetInnerHTML: { __html: _const.i18n.titleCenter[_const.lan] } })
+	        _react2.default.createElement('p', { dangerouslySetInnerHTML: { __html: _const.i18n.titleCenter[_const.lan] } }),
+	        _react2.default.createElement(
+	          'button',
+	          {
+	            className: _index2.default.leaderboardBtn,
+	            onClick: this.handleLeaderboardClick
+	          },
+	          _const.i18n.leaderboard ? _const.i18n.leaderboard[_const.lan] : '本地排行榜'
+	        )
 	      );
 	    }
 	  }]);
@@ -31787,8 +31826,14 @@
 	
 	Logo.propTypes = {
 	  cur: _propTypes2.default.bool,
-	  reset: _propTypes2.default.bool.isRequired
+	  reset: _propTypes2.default.bool.isRequired,
+	  onOpenLeaderboard: _propTypes2.default.func
 	};
+	
+	Logo.defaultProps = {
+	  onOpenLeaderboard: null
+	};
+	
 	Logo.statics = {
 	  timeout: null
 	};
@@ -31798,7 +31843,7 @@
 /***/ (function(module, exports) {
 
 	// removed by extract-text-webpack-plugin
-	module.exports = {"logo":"_20Jp","dragon":"AFTs","r1":"_3j_b","l1":"_26pe","r2":"_1Fxd","l2":"_7ELJ","r3":"_9lMe","l3":"_1JBw","r4":"_3aQ-","l4":"_2aGx"};
+	module.exports = {"logo":"_20Jp","dragon":"AFTs","r1":"_3j_b","l1":"_26pe","r2":"_1Fxd","l2":"_7ELJ","r3":"_9lMe","l3":"_1JBw","r4":"_3aQ-","l4":"_2aGx","leaderboardBtn":"_3c5Z"};
 
 /***/ }),
 /* 266 */
@@ -36156,12 +36201,32 @@
 	
 	var MAX_RECORDS = 10;
 	
-	var compareRecords = function compareRecords(a, b) {
-	  if (a.points !== b.points) {
-	    return b.points - a.points;
-	  }
-	  if (a.lines !== b.lines) {
-	    return b.lines - a.lines;
+	var SORT_BY_POINTS = 'points';
+	var SORT_BY_LINES = 'lines';
+	var SORT_BY_DURATION = 'duration';
+	
+	var compareRecords = function compareRecords(a, b, sortBy) {
+	  if (sortBy === SORT_BY_LINES) {
+	    if (a.lines !== b.lines) {
+	      return b.lines - a.lines;
+	    }
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	  } else if (sortBy === SORT_BY_DURATION) {
+	    if (a.duration !== b.duration) {
+	      return a.duration - b.duration;
+	    }
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	  } else {
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	    if (a.lines !== b.lines) {
+	      return b.lines - a.lines;
+	    }
 	  }
 	  if (a.duration !== b.duration) {
 	    return a.duration - b.duration;
@@ -36169,13 +36234,15 @@
 	  return b.date - a.date;
 	};
 	
-	var sortLeaderboard = function sortLeaderboard(leaderboard) {
-	  return [].concat(_toConsumableArray(leaderboard)).sort(compareRecords);
+	var sortLeaderboard = function sortLeaderboard(leaderboard, sortBy) {
+	  return [].concat(_toConsumableArray(leaderboard)).sort(function (a, b) {
+	    return compareRecords(a, b, sortBy);
+	  });
 	};
 	
 	var findInsertIndex = function findInsertIndex(leaderboard, newRecord) {
 	  for (var i = 0; i < leaderboard.length; i++) {
-	    if (compareRecords(newRecord, leaderboard[i]) < 0) {
+	    if (compareRecords(newRecord, leaderboard[i], SORT_BY_POINTS) < 0) {
 	      return i;
 	    }
 	  }
@@ -36189,7 +36256,7 @@
 	      return [];
 	    }
 	    var leaderboard = JSON.parse(data);
-	    return sortLeaderboard(leaderboard);
+	    return sortLeaderboard(leaderboard, SORT_BY_POINTS);
 	  } catch (e) {
 	    return [];
 	  }
@@ -36200,6 +36267,14 @@
 	    localStorage.setItem(_const.LeaderboardKey, JSON.stringify(leaderboard));
 	  } catch (e) {
 	    // 保存失败时静默处理
+	  }
+	};
+	
+	var clearLeaderboard = function clearLeaderboard() {
+	  try {
+	    localStorage.removeItem(_const.LeaderboardKey);
+	  } catch (e) {
+	    // 清空失败时静默处理
 	  }
 	};
 	
@@ -36229,25 +36304,41 @@
 	      leaderboard: getLeaderboard(),
 	      nickname: '',
 	      showInput: false,
-	      newRecordIndex: -1
+	      newRecordIndex: -1,
+	      sortBy: SORT_BY_POINTS,
+	      showConfirm: false
 	    };
 	    _this.handleNicknameChange = _this.handleNicknameChange.bind(_this);
 	    _this.handleSave = _this.handleSave.bind(_this);
 	    _this.handleClose = _this.handleClose.bind(_this);
 	    _this.handleKeyPress = _this.handleKeyPress.bind(_this);
+	    _this.handleSortChange = _this.handleSortChange.bind(_this);
+	    _this.handleClear = _this.handleClear.bind(_this);
+	    _this.handleConfirmClear = _this.handleConfirmClear.bind(_this);
+	    _this.handleCancelClear = _this.handleCancelClear.bind(_this);
 	    return _this;
 	  }
 	
 	  _createClass(Leaderboard, [{
 	    key: 'componentDidMount',
 	    value: function componentDidMount() {
-	      this.checkNewRecord();
+	      if (!this.props.isMenuMode) {
+	        this.checkNewRecord();
+	      }
 	    }
 	  }, {
 	    key: 'componentWillReceiveProps',
 	    value: function componentWillReceiveProps(nextProps) {
 	      if (!this.props.visible && nextProps.visible) {
-	        this.checkNewRecord();
+	        if (nextProps.isMenuMode) {
+	          this.setState({
+	            leaderboard: sortLeaderboard(getLeaderboard(), this.state.sortBy),
+	            showInput: false,
+	            newRecordIndex: -1
+	          });
+	        } else {
+	          this.checkNewRecord();
+	        }
 	      }
 	    }
 	  }, {
@@ -36317,7 +36408,7 @@
 	
 	      saveLeaderboard(newLeaderboard);
 	      this.setState({
-	        leaderboard: newLeaderboard,
+	        leaderboard: sortLeaderboard(newLeaderboard, this.state.sortBy),
 	        showInput: false
 	      });
 	    }
@@ -36336,18 +36427,52 @@
 	      }
 	    }
 	  }, {
+	    key: 'handleSortChange',
+	    value: function handleSortChange(sortBy) {
+	      var leaderboard = this.state.leaderboard;
+	
+	      this.setState({
+	        sortBy: sortBy,
+	        leaderboard: sortLeaderboard(leaderboard, sortBy)
+	      });
+	    }
+	  }, {
+	    key: 'handleClear',
+	    value: function handleClear() {
+	      this.setState({ showConfirm: true });
+	    }
+	  }, {
+	    key: 'handleConfirmClear',
+	    value: function handleConfirmClear() {
+	      clearLeaderboard();
+	      this.setState({
+	        leaderboard: [],
+	        showConfirm: false
+	      });
+	    }
+	  }, {
+	    key: 'handleCancelClear',
+	    value: function handleCancelClear() {
+	      this.setState({ showConfirm: false });
+	    }
+	  }, {
 	    key: 'render',
 	    value: function render() {
+	      var _this2 = this;
+	
 	      var _props3 = this.props,
 	          visible = _props3.visible,
 	          points = _props3.points,
 	          clearLines = _props3.clearLines,
-	          duration = _props3.duration;
+	          duration = _props3.duration,
+	          isMenuMode = _props3.isMenuMode;
 	      var _state2 = this.state,
 	          leaderboard = _state2.leaderboard,
 	          showInput = _state2.showInput,
 	          nickname = _state2.nickname,
-	          newRecordIndex = _state2.newRecordIndex;
+	          newRecordIndex = _state2.newRecordIndex,
+	          sortBy = _state2.sortBy,
+	          showConfirm = _state2.showConfirm;
 	
 	
 	      if (!visible) {
@@ -36365,7 +36490,7 @@
 	            { className: _index2.default.title },
 	            _const.i18n.leaderboard ? _const.i18n.leaderboard[_const.lan] : '本地排行榜'
 	          ),
-	          showInput && _react2.default.createElement(
+	          showInput && !isMenuMode && _react2.default.createElement(
 	            'div',
 	            { className: _index2.default.newRecord },
 	            _react2.default.createElement(
@@ -36417,6 +36542,87 @@
 	                  onClick: this.handleSave
 	                },
 	                _const.i18n.save ? _const.i18n.save[_const.lan] : '保存'
+	              )
+	            )
+	          ),
+	          isMenuMode && _react2.default.createElement(
+	            'div',
+	            { className: _index2.default.toolbar },
+	            _react2.default.createElement(
+	              'div',
+	              { className: _index2.default.sortButtons },
+	              _react2.default.createElement(
+	                'span',
+	                { className: _index2.default.sortLabel },
+	                _const.i18n.sortBy ? _const.i18n.sortBy[_const.lan] : '排序',
+	                ':'
+	              ),
+	              _react2.default.createElement(
+	                'button',
+	                {
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_POINTS)),
+	                  onClick: function onClick() {
+	                    return _this2.handleSortChange(SORT_BY_POINTS);
+	                  }
+	                },
+	                _const.i18n.sortByPoints ? _const.i18n.sortByPoints[_const.lan] : '得分'
+	              ),
+	              _react2.default.createElement(
+	                'button',
+	                {
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_LINES)),
+	                  onClick: function onClick() {
+	                    return _this2.handleSortChange(SORT_BY_LINES);
+	                  }
+	                },
+	                _const.i18n.sortByLines ? _const.i18n.sortByLines[_const.lan] : '行数'
+	              ),
+	              _react2.default.createElement(
+	                'button',
+	                {
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_DURATION)),
+	                  onClick: function onClick() {
+	                    return _this2.handleSortChange(SORT_BY_DURATION);
+	                  }
+	                },
+	                _const.i18n.sortByDuration ? _const.i18n.sortByDuration[_const.lan] : '时间'
+	              )
+	            ),
+	            _react2.default.createElement(
+	              'button',
+	              {
+	                className: _index2.default.clearBtn,
+	                onClick: this.handleClear
+	              },
+	              _const.i18n.clear ? _const.i18n.clear[_const.lan] : '清空'
+	            )
+	          ),
+	          showConfirm && _react2.default.createElement(
+	            'div',
+	            { className: _index2.default.confirmDialog },
+	            _react2.default.createElement(
+	              'p',
+	              { className: _index2.default.confirmText },
+	              _const.i18n.confirmClear ? _const.i18n.confirmClear[_const.lan] : '确定要清空排行榜吗？'
+	            ),
+	            _react2.default.createElement(
+	              'div',
+	              { className: _index2.default.confirmButtons },
+	              _react2.default.createElement(
+	                'button',
+	                {
+	                  className: _index2.default.confirmBtn,
+	                  onClick: this.handleConfirmClear
+	                },
+	                _const.i18n.confirm ? _const.i18n.confirm[_const.lan] : '确定'
+	              ),
+	              _react2.default.createElement(
+	                'button',
+	                {
+	                  className: _index2.default.cancelBtn,
+	                  onClick: this.handleCancelClear
+	                },
+	                _const.i18n.cancel ? _const.i18n.cancel[_const.lan] : '取消'
 	              )
 	            )
 	          ),
@@ -36472,13 +36678,14 @@
 	                'tbody',
 	                null,
 	                leaderboard.map(function (record, index) {
-	                  var _cn2;
+	                  var _cn5;
 	
+	                  var isHighlight = index === newRecordIndex && showInput === false && !isMenuMode;
 	                  return _react2.default.createElement(
 	                    'tr',
 	                    {
 	                      key: index,
-	                      className: (0, _classnames2.default)(_defineProperty({}, _index2.default.highlight, index === newRecordIndex && showInput === false))
+	                      className: (0, _classnames2.default)(_defineProperty({}, _index2.default.highlight, isHighlight))
 	                    },
 	                    _react2.default.createElement(
 	                      'td',
@@ -36486,7 +36693,7 @@
 	                      _react2.default.createElement(
 	                        'span',
 	                        {
-	                          className: (0, _classnames2.default)((_cn2 = {}, _defineProperty(_cn2, _index2.default.rank1, index === 0), _defineProperty(_cn2, _index2.default.rank2, index === 1), _defineProperty(_cn2, _index2.default.rank3, index === 2), _cn2))
+	                          className: (0, _classnames2.default)((_cn5 = {}, _defineProperty(_cn5, _index2.default.rank1, index === 0), _defineProperty(_cn5, _index2.default.rank2, index === 1), _defineProperty(_cn5, _index2.default.rank3, index === 2), _cn5))
 	                        },
 	                        index + 1
 	                      )
@@ -36542,13 +36749,18 @@
 	
 	Leaderboard.propTypes = {
 	  visible: _propTypes2.default.bool.isRequired,
-	  points: _propTypes2.default.number.isRequired,
-	  clearLines: _propTypes2.default.number.isRequired,
-	  duration: _propTypes2.default.number.isRequired,
+	  points: _propTypes2.default.number,
+	  clearLines: _propTypes2.default.number,
+	  duration: _propTypes2.default.number,
+	  isMenuMode: _propTypes2.default.bool,
 	  onClose: _propTypes2.default.func
 	};
 	
 	Leaderboard.defaultProps = {
+	  points: 0,
+	  clearLines: 0,
+	  duration: 0,
+	  isMenuMode: false,
 	  onClose: null
 	};
 
@@ -36557,7 +36769,7 @@
 /***/ (function(module, exports) {
 
 	// removed by extract-text-webpack-plugin
-	module.exports = {"leaderboardOverlay":"_25Dn","leaderboard":"_1hpy","title":"_3Kyr","newRecord":"_2G02","newRecordTitle":"_26Ni","currentScore":"_3gJE","nicknameInput":"_3-bG","saveBtn":"DKTc","leaderboardList":"_3elo","empty":"_3k-w","table":"_1Gp0","highlight":"_1ugI","rankCol":"_1CyR","rank1":"_1703","rank2":"_3Bek","rank3":"_2adB","nameCol":"Bwa2","pointCol":"_3lXk","lineCol":"_29N4","durationCol":"cEiz","dateCol":"_1LVZ","closeBtn":"_2iZc"};
+	module.exports = {"leaderboardOverlay":"_25Dn","leaderboard":"_1hpy","title":"_3Kyr","newRecord":"_2G02","newRecordTitle":"_26Ni","currentScore":"_3gJE","nicknameInput":"_3-bG","saveBtn":"DKTc","toolbar":"_21Zy","sortButtons":"_2epg","sortLabel":"_3o-Z","sortBtn":"_1ggk","active":"_2iq4","clearBtn":"_2ZE9","confirmDialog":"_1oNt","confirmText":"_2jcT","confirmButtons":"_263R","confirmBtn":"xe5L","cancelBtn":"nLQr","leaderboardList":"_3elo","empty":"_3k-w","table":"_1Gp0","highlight":"_1ugI","rankCol":"_1CyR","rank1":"_1703","rank2":"_3Bek","rank3":"_2adB","nameCol":"Bwa2","pointCol":"_3lXk","lineCol":"_29N4","durationCol":"cEiz","dateCol":"_1LVZ","closeBtn":"_2iZc"};
 
 /***/ }),
 /* 313 */

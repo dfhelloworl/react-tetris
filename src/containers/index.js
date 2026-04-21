@@ -27,12 +27,15 @@ class App extends React.Component {
     this.state = {
       w: document.documentElement.clientWidth,
       h: document.documentElement.clientHeight,
-      showLeaderboard: false,
+      showGameLeaderboard: false,
+      showMenuLeaderboard: false,
       lastGamePoints: 0,
       lastGameLines: 0,
       lastGameDuration: 0,
     };
-    this.handleLeaderboardClose = this.handleLeaderboardClose.bind(this);
+    this.handleOpenMenuLeaderboard = this.handleOpenMenuLeaderboard.bind(this);
+    this.handleCloseGameLeaderboard = this.handleCloseGameLeaderboard.bind(this);
+    this.handleCloseMenuLeaderboard = this.handleCloseMenuLeaderboard.bind(this);
   }
   componentWillMount() {
     window.addEventListener('resize', this.resize.bind(this), true);
@@ -62,7 +65,7 @@ class App extends React.Component {
   componentWillReceiveProps(nextProps) {
     if (!this.props.reset && nextProps.reset && nextProps.cur) {
       this.setState({
-        showLeaderboard: true,
+        showGameLeaderboard: true,
         lastGamePoints: nextProps.points,
         lastGameLines: nextProps.clearLines,
         lastGameDuration: states.getDuration(),
@@ -75,8 +78,14 @@ class App extends React.Component {
       h: document.documentElement.clientHeight,
     });
   }
-  handleLeaderboardClose() {
-    this.setState({ showLeaderboard: false });
+  handleOpenMenuLeaderboard() {
+    this.setState({ showMenuLeaderboard: true });
+  }
+  handleCloseGameLeaderboard() {
+    this.setState({ showGameLeaderboard: false });
+  }
+  handleCloseMenuLeaderboard() {
+    this.setState({ showMenuLeaderboard: false });
   }
   render() {
     let filling = 0;
@@ -116,7 +125,11 @@ class App extends React.Component {
                 reset={this.props.reset}
                 ghostPiece={this.props.ghostPiece}
               />
-              <Logo cur={!!this.props.cur} reset={this.props.reset} />
+              <Logo
+                cur={!!this.props.cur}
+                reset={this.props.reset}
+                onOpenLeaderboard={this.handleOpenMenuLeaderboard}
+              />
               <div className={style.state}>
                 <Point cur={!!this.props.cur} point={this.props.points} max={this.props.max} />
                 <p>{ this.props.cur ? i18n.cleans[lan] : i18n.startLine[lan] }</p>
@@ -140,11 +153,17 @@ class App extends React.Component {
         <Keyboard filling={filling} keyboard={this.props.keyboard} />
         <Guide />
         <Leaderboard
-          visible={this.state.showLeaderboard}
+          visible={this.state.showGameLeaderboard}
           points={this.state.lastGamePoints}
           clearLines={this.state.lastGameLines}
           duration={this.state.lastGameDuration}
-          onClose={this.handleLeaderboardClose}
+          isMenuMode={false}
+          onClose={this.handleCloseGameLeaderboard}
+        />
+        <Leaderboard
+          visible={this.state.showMenuLeaderboard}
+          isMenuMode
+          onClose={this.handleCloseMenuLeaderboard}
         />
       </div>
     );

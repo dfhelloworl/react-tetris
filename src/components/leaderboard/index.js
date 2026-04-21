@@ -7,12 +7,32 @@ import { LeaderboardKey, i18n, lan } from '../../unit/const';
 
 const MAX_RECORDS = 10;
 
-const compareRecords = (a, b) => {
-  if (a.points !== b.points) {
-    return b.points - a.points;
-  }
-  if (a.lines !== b.lines) {
-    return b.lines - a.lines;
+const SORT_BY_POINTS = 'points';
+const SORT_BY_LINES = 'lines';
+const SORT_BY_DURATION = 'duration';
+
+const compareRecords = (a, b, sortBy) => {
+  if (sortBy === SORT_BY_LINES) {
+    if (a.lines !== b.lines) {
+      return b.lines - a.lines;
+    }
+    if (a.points !== b.points) {
+      return b.points - a.points;
+    }
+  } else if (sortBy === SORT_BY_DURATION) {
+    if (a.duration !== b.duration) {
+      return a.duration - b.duration;
+    }
+    if (a.points !== b.points) {
+      return b.points - a.points;
+    }
+  } else {
+    if (a.points !== b.points) {
+      return b.points - a.points;
+    }
+    if (a.lines !== b.lines) {
+      return b.lines - a.lines;
+    }
   }
   if (a.duration !== b.duration) {
     return a.duration - b.duration;
@@ -20,11 +40,12 @@ const compareRecords = (a, b) => {
   return b.date - a.date;
 };
 
-const sortLeaderboard = leaderboard => [...leaderboard].sort(compareRecords);
+const sortLeaderboard = (leaderboard, sortBy) =>
+  [...leaderboard].sort((a, b) => compareRecords(a, b, sortBy));
 
 const findInsertIndex = (leaderboard, newRecord) => {
   for (let i = 0; i < leaderboard.length; i++) {
-    if (compareRecords(newRecord, leaderboard[i]) < 0) {
+    if (compareRecords(newRecord, leaderboard[i], SORT_BY_POINTS) < 0) {
       return i;
     }
   }
@@ -38,7 +59,7 @@ const getLeaderboard = () => {
       return [];
     }
     const leaderboard = JSON.parse(data);
-    return sortLeaderboard(leaderboard);
+    return sortLeaderboard(leaderboard, SORT_BY_POINTS);
   } catch (e) {
     return [];
   }
@@ -49,6 +70,14 @@ const saveLeaderboard = (leaderboard) => {
     localStorage.setItem(LeaderboardKey, JSON.stringify(leaderboard));
   } catch (e) {
     // 保存失败时静默处理
+  }
+};
+
+const clearLeaderboard = () => {
+  try {
+    localStorage.removeItem(LeaderboardKey);
+  } catch (e) {
+    // 清空失败时静默处理
   }
 };
 
@@ -74,20 +103,36 @@ export default class Leaderboard extends React.Component {
       nickname: '',
       showInput: false,
       newRecordIndex: -1,
+      sortBy: SORT_BY_POINTS,
+      showConfirm: false,
     };
     this.handleNicknameChange = this.handleNicknameChange.bind(this);
     this.handleSave = this.handleSave.bind(this);
     this.handleClose = this.handleClose.bind(this);
     this.handleKeyPress = this.handleKeyPress.bind(this);
+    this.handleSortChange = this.handleSortChange.bind(this);
+    this.handleClear = this.handleClear.bind(this);
+    this.handleConfirmClear = this.handleConfirmClear.bind(this);
+    this.handleCancelClear = this.handleCancelClear.bind(this);
   }
 
   componentDidMount() {
-    this.checkNewRecord();
+    if (!this.props.isMenuMode) {
+      this.checkNewRecord();
+    }
   }
 
   componentWillReceiveProps(nextProps) {
     if (!this.props.visible && nextProps.visible) {
-      this.checkNewRecord();
+      if (nextProps.isMenuMode) {
+        this.setState({
+          leaderboard: sortLeaderboard(getLeaderboard(), this.state.sortBy),
+          showInput: false,
+          newRecordIndex: -1,
+        });
+      } else {
+        this.checkNewRecord();
+      }
     }
   }
 
@@ -144,7 +189,7 @@ export default class Leaderboard extends React.Component {
 
     saveLeaderboard(newLeaderboard);
     this.setState({
-      leaderboard: newLeaderboard,
+      leaderboard: sortLeaderboard(newLeaderboard, this.state.sortBy),
       showInput: false,
     });
   }
@@ -161,9 +206,40 @@ export default class Leaderboard extends React.Component {
     }
   }
 
+  handleSortChange(sortBy) {
+    const { leaderboard } = this.state;
+    this.setState({
+      sortBy,
+      leaderboard: sortLeaderboard(leaderboard, sortBy),
+    });
+  }
+
+  handleClear() {
+    this.setState({ showConfirm: true });
+  }
+
+  handleConfirmClear() {
+    clearLeaderboard();
+    this.setState({
+      leaderboard: [],
+      showConfirm: false,
+    });
+  }
+
+  handleCancelClear() {
+    this.setState({ showConfirm: false });
+  }
+
   render() {
-    const { visible, points, clearLines, duration } = this.props;
-    const { leaderboard, showInput, nickname, newRecordIndex } = this.state;
+    const { visible, points, clearLines, duration, isMenuMode } = this.props;
+    const {
+      leaderboard,
+      showInput,
+      nickname,
+      newRecordIndex,
+      sortBy,
+      showConfirm,
+    } = this.state;
 
     if (!visible) {
       return null;
@@ -174,7 +250,7 @@ export default class Leaderboard extends React.Component {
         <div className={style.leaderboard}>
           <h2 className={style.title}>{i18n.leaderboard ? i18n.leaderboard[lan] : '本地排行榜'}</h2>
 
-          {showInput && (
+          {showInput && !isMenuMode && (
             <div className={style.newRecord}>
               <p className={style.newRecordTitle}>
                 {i18n.newRecord ? i18n.newRecord[lan] : '🎉 新纪录！'}
@@ -199,6 +275,62 @@ export default class Leaderboard extends React.Component {
                   onClick={this.handleSave}
                 >
                   {i18n.save ? i18n.save[lan] : '保存'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {isMenuMode && (
+            <div className={style.toolbar}>
+              <div className={style.sortButtons}>
+                <span className={style.sortLabel}>
+                  {i18n.sortBy ? i18n.sortBy[lan] : '排序'}:
+                </span>
+                <button
+                  className={cn(style.sortBtn, { [style.active]: sortBy === SORT_BY_POINTS })}
+                  onClick={() => this.handleSortChange(SORT_BY_POINTS)}
+                >
+                  {i18n.sortByPoints ? i18n.sortByPoints[lan] : '得分'}
+                </button>
+                <button
+                  className={cn(style.sortBtn, { [style.active]: sortBy === SORT_BY_LINES })}
+                  onClick={() => this.handleSortChange(SORT_BY_LINES)}
+                >
+                  {i18n.sortByLines ? i18n.sortByLines[lan] : '行数'}
+                </button>
+                <button
+                  className={cn(style.sortBtn, { [style.active]: sortBy === SORT_BY_DURATION })}
+                  onClick={() => this.handleSortChange(SORT_BY_DURATION)}
+                >
+                  {i18n.sortByDuration ? i18n.sortByDuration[lan] : '时间'}
+                </button>
+              </div>
+              <button
+                className={style.clearBtn}
+                onClick={this.handleClear}
+              >
+                {i18n.clear ? i18n.clear[lan] : '清空'}
+              </button>
+            </div>
+          )}
+
+          {showConfirm && (
+            <div className={style.confirmDialog}>
+              <p className={style.confirmText}>
+                {i18n.confirmClear ? i18n.confirmClear[lan] : '确定要清空排行榜吗？'}
+              </p>
+              <div className={style.confirmButtons}>
+                <button
+                  className={style.confirmBtn}
+                  onClick={this.handleConfirmClear}
+                >
+                  {i18n.confirm ? i18n.confirm[lan] : '确定'}
+                </button>
+                <button
+                  className={style.cancelBtn}
+                  onClick={this.handleCancelClear}
+                >
+                  {i18n.cancel ? i18n.cancel[lan] : '取消'}
                 </button>
               </div>
             </div>
@@ -232,31 +364,39 @@ export default class Leaderboard extends React.Component {
                   </tr>
                 </thead>
                 <tbody>
-                  {leaderboard.map((record, index) => (
-                    <tr
-                      key={index}
-                      className={cn({
-                        [style.highlight]: index === newRecordIndex && showInput === false,
-                      })}
-                    >
-                      <td className={style.rankCol}>
-                        <span
-                          className={cn({
-                            [style.rank1]: index === 0,
-                            [style.rank2]: index === 1,
-                            [style.rank3]: index === 2,
-                          })}
-                        >
-                          {index + 1}
-                        </span>
-                      </td>
-                      <td className={style.nameCol}>{record.nickname}</td>
-                      <td className={style.pointCol}>{record.points}</td>
-                      <td className={style.lineCol}>{record.lines}</td>
-                      <td className={style.durationCol}>{formatDuration(record.duration)}</td>
-                      <td className={style.dateCol}>{formatDate(record.date)}</td>
-                    </tr>
-                  ))}
+                  {leaderboard.map((record, index) => {
+                    const isHighlight =
+                      index === newRecordIndex &&
+                      showInput === false &&
+                      !isMenuMode;
+                    return (
+                      <tr
+                        key={index}
+                        className={cn({
+                          [style.highlight]: isHighlight,
+                        })}
+                      >
+                        <td className={style.rankCol}>
+                          <span
+                            className={cn({
+                              [style.rank1]: index === 0,
+                              [style.rank2]: index === 1,
+                              [style.rank3]: index === 2,
+                            })}
+                          >
+                            {index + 1}
+                          </span>
+                        </td>
+                        <td className={style.nameCol}>{record.nickname}</td>
+                        <td className={style.pointCol}>{record.points}</td>
+                        <td className={style.lineCol}>{record.lines}</td>
+                        <td className={style.durationCol}>
+                          {formatDuration(record.duration)}
+                        </td>
+                        <td className={style.dateCol}>{formatDate(record.date)}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             )}
@@ -276,12 +416,17 @@ export default class Leaderboard extends React.Component {
 
 Leaderboard.propTypes = {
   visible: propTypes.bool.isRequired,
-  points: propTypes.number.isRequired,
-  clearLines: propTypes.number.isRequired,
-  duration: propTypes.number.isRequired,
+  points: propTypes.number,
+  clearLines: propTypes.number,
+  duration: propTypes.number,
+  isMenuMode: propTypes.bool,
   onClose: propTypes.func,
 };
 
 Leaderboard.defaultProps = {
+  points: 0,
+  clearLines: 0,
+  duration: 0,
+  isMenuMode: false,
   onClose: null,
 };

@@ -12,6 +12,7 @@ export default class Logo extends React.Component {
       style: style.r1,
       display: 'none',
     };
+    this.handleLeaderboardClick = this.handleLeaderboardClick.bind(this);
   }
   componentWillMount() {
     this.animate(this.props);
@@ -130,6 +131,11 @@ export default class Logo extends React.Component {
       });
     });
   }
+  handleLeaderboardClick() {
+    if (this.props.onOpenLeaderboard) {
+      this.props.onOpenLeaderboard();
+    }
+  }
   render() {
     if (this.props.cur) {
       return null;
@@ -138,6 +144,12 @@ export default class Logo extends React.Component {
       <div className={style.logo} style={{ display: this.state.display }}>
         <div className={cn({ bg: true, [style.dragon]: true, [this.state.style]: true })} />
         <p dangerouslySetInnerHTML={{ __html: i18n.titleCenter[lan] }} />
+        <button
+          className={style.leaderboardBtn}
+          onClick={this.handleLeaderboardClick}
+        >
+          {i18n.leaderboard ? i18n.leaderboard[lan] : '本地排行榜'}
+        </button>
       </div>
     );
   }
@@ -146,7 +158,13 @@ export default class Logo extends React.Component {
 Logo.propTypes = {
   cur: propTypes.bool,
   reset: propTypes.bool.isRequired,
+  onOpenLeaderboard: propTypes.func,
 };
+
+Logo.defaultProps = {
+  onOpenLeaderboard: null,
+};
+
 Logo.statics = {
   timeout: null,
 };
