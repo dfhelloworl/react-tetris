@@ -64,7 +64,7 @@
 	
 	__webpack_require__(215);
 	
-	__webpack_require__(313);
+	__webpack_require__(314);
 	
 	var _unit = __webpack_require__(221);
 	
@@ -36185,7 +36185,9 @@
 	
 	var _index2 = _interopRequireDefault(_index);
 	
-	var _const = __webpack_require__(215);
+	var _useLeaderboard = __webpack_require__(313);
+	
+	var _useLeaderboard2 = _interopRequireDefault(_useLeaderboard);
 	
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 	
@@ -36197,100 +36199,7 @@
 	
 	function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 	
-	function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
-	
-	var MAX_RECORDS = 10;
-	
-	var SORT_BY_POINTS = 'points';
-	var SORT_BY_LINES = 'lines';
-	var SORT_BY_DURATION = 'duration';
-	
-	var compareRecords = function compareRecords(a, b, sortBy) {
-	  if (sortBy === SORT_BY_LINES) {
-	    if (a.lines !== b.lines) {
-	      return b.lines - a.lines;
-	    }
-	    if (a.points !== b.points) {
-	      return b.points - a.points;
-	    }
-	  } else if (sortBy === SORT_BY_DURATION) {
-	    if (a.duration !== b.duration) {
-	      return a.duration - b.duration;
-	    }
-	    if (a.points !== b.points) {
-	      return b.points - a.points;
-	    }
-	  } else {
-	    if (a.points !== b.points) {
-	      return b.points - a.points;
-	    }
-	    if (a.lines !== b.lines) {
-	      return b.lines - a.lines;
-	    }
-	  }
-	  if (a.duration !== b.duration) {
-	    return a.duration - b.duration;
-	  }
-	  return b.date - a.date;
-	};
-	
-	var sortLeaderboard = function sortLeaderboard(leaderboard, sortBy) {
-	  return [].concat(_toConsumableArray(leaderboard)).sort(function (a, b) {
-	    return compareRecords(a, b, sortBy);
-	  });
-	};
-	
-	var findInsertIndex = function findInsertIndex(leaderboard, newRecord) {
-	  for (var i = 0; i < leaderboard.length; i++) {
-	    if (compareRecords(newRecord, leaderboard[i], SORT_BY_POINTS) < 0) {
-	      return i;
-	    }
-	  }
-	  return leaderboard.length;
-	};
-	
-	var getLeaderboard = function getLeaderboard() {
-	  try {
-	    var data = localStorage.getItem(_const.LeaderboardKey);
-	    if (!data) {
-	      return [];
-	    }
-	    var leaderboard = JSON.parse(data);
-	    return sortLeaderboard(leaderboard, SORT_BY_POINTS);
-	  } catch (e) {
-	    return [];
-	  }
-	};
-	
-	var saveLeaderboard = function saveLeaderboard(leaderboard) {
-	  try {
-	    localStorage.setItem(_const.LeaderboardKey, JSON.stringify(leaderboard));
-	  } catch (e) {
-	    // 保存失败时静默处理
-	  }
-	};
-	
-	var clearLeaderboard = function clearLeaderboard() {
-	  try {
-	    localStorage.removeItem(_const.LeaderboardKey);
-	  } catch (e) {
-	    // 清空失败时静默处理
-	  }
-	};
-	
-	var formatDuration = function formatDuration(seconds) {
-	  var mins = Math.floor(seconds / 60);
-	  var secs = seconds % 60;
-	  return mins + ':' + secs.toString().padStart(2, '0');
-	};
-	
-	var formatDate = function formatDate(date) {
-	  var d = new Date(date);
-	  var year = d.getFullYear();
-	  var month = (d.getMonth() + 1).toString().padStart(2, '0');
-	  var day = d.getDate().toString().padStart(2, '0');
-	  return year + '-' + month + '-' + day;
-	};
+	var lb = (0, _useLeaderboard2.default)();
 	
 	var Leaderboard = function (_React$Component) {
 	  _inherits(Leaderboard, _React$Component);
@@ -36301,11 +36210,11 @@
 	    var _this = _possibleConstructorReturn(this, (Leaderboard.__proto__ || Object.getPrototypeOf(Leaderboard)).call(this, props));
 	
 	    _this.state = {
-	      leaderboard: getLeaderboard(),
+	      leaderboard: lb.getLeaderboard(),
 	      nickname: '',
 	      showInput: false,
 	      newRecordIndex: -1,
-	      sortBy: SORT_BY_POINTS,
+	      sortBy: lb.SORT_BY_POINTS,
 	      showConfirm: false
 	    };
 	    _this.handleNicknameChange = _this.handleNicknameChange.bind(_this);
@@ -36332,7 +36241,7 @@
 	      if (!this.props.visible && nextProps.visible) {
 	        if (nextProps.isMenuMode) {
 	          this.setState({
-	            leaderboard: sortLeaderboard(getLeaderboard(), this.state.sortBy),
+	            leaderboard: lb.sortLeaderboard(lb.getLeaderboard(), this.state.sortBy),
 	            showInput: false,
 	            newRecordIndex: -1
 	          });
@@ -36353,16 +36262,10 @@
 	        return;
 	      }
 	
-	      var leaderboard = getLeaderboard();
-	      var newRecord = {
-	        points: points,
-	        lines: clearLines,
-	        duration: duration,
-	        date: Date.now()
-	      };
+	      var leaderboard = lb.getLeaderboard();
+	      var insertIndex = lb.checkCanInsert(leaderboard, points, clearLines, duration);
 	
-	      var insertIndex = findInsertIndex(leaderboard, newRecord);
-	      if (insertIndex < MAX_RECORDS) {
+	      if (insertIndex >= 0) {
 	        this.setState({
 	          showInput: true,
 	          newRecordIndex: insertIndex
@@ -36383,32 +36286,17 @@
 	          duration = _props2.duration;
 	      var _state = this.state,
 	          nickname = _state.nickname,
-	          leaderboard = _state.leaderboard;
+	          sortBy = _state.sortBy;
 	
 	
 	      if (!nickname.trim()) {
 	        return;
 	      }
 	
-	      var newRecord = {
-	        nickname: nickname.trim(),
-	        points: points,
-	        lines: clearLines,
-	        duration: duration,
-	        date: Date.now()
-	      };
+	      var newLeaderboard = lb.insertRecord(lb.getLeaderboard(), nickname, points, clearLines, duration);
 	
-	      var newLeaderboard = [].concat(_toConsumableArray(leaderboard));
-	      var insertIndex = findInsertIndex(newLeaderboard, newRecord);
-	      newLeaderboard.splice(insertIndex, 0, newRecord);
-	
-	      if (newLeaderboard.length > MAX_RECORDS) {
-	        newLeaderboard = newLeaderboard.slice(0, MAX_RECORDS);
-	      }
-	
-	      saveLeaderboard(newLeaderboard);
 	      this.setState({
-	        leaderboard: sortLeaderboard(newLeaderboard, this.state.sortBy),
+	        leaderboard: lb.sortLeaderboard(newLeaderboard, sortBy),
 	        showInput: false
 	      });
 	    }
@@ -36433,7 +36321,7 @@
 	
 	      this.setState({
 	        sortBy: sortBy,
-	        leaderboard: sortLeaderboard(leaderboard, sortBy)
+	        leaderboard: lb.sortLeaderboard(leaderboard, sortBy)
 	      });
 	    }
 	  }, {
@@ -36444,7 +36332,7 @@
 	  }, {
 	    key: 'handleConfirmClear',
 	    value: function handleConfirmClear() {
-	      clearLeaderboard();
+	      lb.clearLeaderboard();
 	      this.setState({
 	        leaderboard: [],
 	        showConfirm: false
@@ -36488,7 +36376,7 @@
 	          _react2.default.createElement(
 	            'h2',
 	            { className: _index2.default.title },
-	            _const.i18n.leaderboard ? _const.i18n.leaderboard[_const.lan] : '本地排行榜'
+	            lb.getI18nText('leaderboard', '本地排行榜')
 	          ),
 	          showInput && !isMenuMode && _react2.default.createElement(
 	            'div',
@@ -36496,7 +36384,7 @@
 	            _react2.default.createElement(
 	              'p',
 	              { className: _index2.default.newRecordTitle },
-	              _const.i18n.newRecord ? _const.i18n.newRecord[_const.lan] : '🎉 新纪录！'
+	              lb.getI18nText('newRecord', '🎉 新纪录！')
 	            ),
 	            _react2.default.createElement(
 	              'div',
@@ -36504,23 +36392,24 @@
 	              _react2.default.createElement(
 	                'span',
 	                null,
-	                _const.i18n.point ? _const.i18n.point[_const.lan] : '得分',
+	                lb.getI18nText('point', '得分'),
 	                ': ',
 	                points
 	              ),
 	              _react2.default.createElement(
 	                'span',
 	                null,
-	                _const.i18n.cleans ? _const.i18n.cleans[_const.lan] : '行数',
+	                lb.getI18nText('cleans', '行数'),
 	                ': ',
 	                clearLines
 	              ),
 	              _react2.default.createElement(
 	                'span',
 	                null,
-	                _const.i18n.duration ? _const.i18n.duration[_const.lan] : '时长',
-	                ': ',
-	                formatDuration(duration)
+	                lb.getI18nText('duration', '时长'),
+	                ':',
+	                ' ',
+	                lb.formatDuration(duration)
 	              )
 	            ),
 	            _react2.default.createElement(
@@ -36528,7 +36417,7 @@
 	              { className: _index2.default.nicknameInput },
 	              _react2.default.createElement('input', {
 	                type: 'text',
-	                placeholder: _const.i18n.enterNickname ? _const.i18n.enterNickname[_const.lan] : '输入昵称',
+	                placeholder: lb.getI18nText('enterNickname', '输入昵称'),
 	                value: nickname,
 	                onChange: this.handleNicknameChange,
 	                onKeyPress: this.handleKeyPress,
@@ -36541,7 +36430,7 @@
 	                  className: _index2.default.saveBtn,
 	                  onClick: this.handleSave
 	                },
-	                _const.i18n.save ? _const.i18n.save[_const.lan] : '保存'
+	                lb.getI18nText('save', '保存')
 	              )
 	            )
 	          ),
@@ -36554,38 +36443,38 @@
 	              _react2.default.createElement(
 	                'span',
 	                { className: _index2.default.sortLabel },
-	                _const.i18n.sortBy ? _const.i18n.sortBy[_const.lan] : '排序',
+	                lb.getI18nText('sortBy', '排序'),
 	                ':'
 	              ),
 	              _react2.default.createElement(
 	                'button',
 	                {
-	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_POINTS)),
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === lb.SORT_BY_POINTS)),
 	                  onClick: function onClick() {
-	                    return _this2.handleSortChange(SORT_BY_POINTS);
+	                    return _this2.handleSortChange(lb.SORT_BY_POINTS);
 	                  }
 	                },
-	                _const.i18n.sortByPoints ? _const.i18n.sortByPoints[_const.lan] : '得分'
+	                lb.getI18nText('sortByPoints', '得分')
 	              ),
 	              _react2.default.createElement(
 	                'button',
 	                {
-	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_LINES)),
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === lb.SORT_BY_LINES)),
 	                  onClick: function onClick() {
-	                    return _this2.handleSortChange(SORT_BY_LINES);
+	                    return _this2.handleSortChange(lb.SORT_BY_LINES);
 	                  }
 	                },
-	                _const.i18n.sortByLines ? _const.i18n.sortByLines[_const.lan] : '行数'
+	                lb.getI18nText('sortByLines', '行数')
 	              ),
 	              _react2.default.createElement(
 	                'button',
 	                {
-	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === SORT_BY_DURATION)),
+	                  className: (0, _classnames2.default)(_index2.default.sortBtn, _defineProperty({}, _index2.default.active, sortBy === lb.SORT_BY_DURATION)),
 	                  onClick: function onClick() {
-	                    return _this2.handleSortChange(SORT_BY_DURATION);
+	                    return _this2.handleSortChange(lb.SORT_BY_DURATION);
 	                  }
 	                },
-	                _const.i18n.sortByDuration ? _const.i18n.sortByDuration[_const.lan] : '时间'
+	                lb.getI18nText('sortByDuration', '时间')
 	              )
 	            ),
 	            _react2.default.createElement(
@@ -36594,7 +36483,7 @@
 	                className: _index2.default.clearBtn,
 	                onClick: this.handleClear
 	              },
-	              _const.i18n.clear ? _const.i18n.clear[_const.lan] : '清空'
+	              lb.getI18nText('clear', '清空')
 	            )
 	          ),
 	          showConfirm && _react2.default.createElement(
@@ -36603,7 +36492,7 @@
 	            _react2.default.createElement(
 	              'p',
 	              { className: _index2.default.confirmText },
-	              _const.i18n.confirmClear ? _const.i18n.confirmClear[_const.lan] : '确定要清空排行榜吗？'
+	              lb.getI18nText('confirmClear', '确定要清空排行榜吗？')
 	            ),
 	            _react2.default.createElement(
 	              'div',
@@ -36614,7 +36503,7 @@
 	                  className: _index2.default.confirmBtn,
 	                  onClick: this.handleConfirmClear
 	                },
-	                _const.i18n.confirm ? _const.i18n.confirm[_const.lan] : '确定'
+	                lb.getI18nText('confirm', '确定')
 	              ),
 	              _react2.default.createElement(
 	                'button',
@@ -36622,7 +36511,7 @@
 	                  className: _index2.default.cancelBtn,
 	                  onClick: this.handleCancelClear
 	                },
-	                _const.i18n.cancel ? _const.i18n.cancel[_const.lan] : '取消'
+	                lb.getI18nText('cancel', '取消')
 	              )
 	            )
 	          ),
@@ -36632,7 +36521,7 @@
 	            leaderboard.length === 0 ? _react2.default.createElement(
 	              'p',
 	              { className: _index2.default.empty },
-	              _const.i18n.noRecords ? _const.i18n.noRecords[_const.lan] : '暂无记录'
+	              lb.getI18nText('noRecords', '暂无记录')
 	            ) : _react2.default.createElement(
 	              'table',
 	              { className: _index2.default.table },
@@ -36650,27 +36539,27 @@
 	                  _react2.default.createElement(
 	                    'th',
 	                    { className: _index2.default.nameCol },
-	                    _const.i18n.nickname ? _const.i18n.nickname[_const.lan] : '昵称'
+	                    lb.getI18nText('nickname', '昵称')
 	                  ),
 	                  _react2.default.createElement(
 	                    'th',
 	                    { className: _index2.default.pointCol },
-	                    _const.i18n.point ? _const.i18n.point[_const.lan] : '得分'
+	                    lb.getI18nText('point', '得分')
 	                  ),
 	                  _react2.default.createElement(
 	                    'th',
 	                    { className: _index2.default.lineCol },
-	                    _const.i18n.cleans ? _const.i18n.cleans[_const.lan] : '行数'
+	                    lb.getI18nText('cleans', '行数')
 	                  ),
 	                  _react2.default.createElement(
 	                    'th',
 	                    { className: _index2.default.durationCol },
-	                    _const.i18n.duration ? _const.i18n.duration[_const.lan] : '时长'
+	                    lb.getI18nText('duration', '时长')
 	                  ),
 	                  _react2.default.createElement(
 	                    'th',
 	                    { className: _index2.default.dateCol },
-	                    _const.i18n.date ? _const.i18n.date[_const.lan] : '日期'
+	                    lb.getI18nText('date', '日期')
 	                  )
 	                )
 	              ),
@@ -36716,12 +36605,12 @@
 	                    _react2.default.createElement(
 	                      'td',
 	                      { className: _index2.default.durationCol },
-	                      formatDuration(record.duration)
+	                      lb.formatDuration(record.duration)
 	                    ),
 	                    _react2.default.createElement(
 	                      'td',
 	                      { className: _index2.default.dateCol },
-	                      formatDate(record.date)
+	                      lb.formatDate(record.date)
 	                    )
 	                  );
 	                })
@@ -36734,7 +36623,7 @@
 	              className: _index2.default.closeBtn,
 	              onClick: this.handleClose
 	            },
-	            _const.i18n.close ? _const.i18n.close[_const.lan] : '关闭'
+	            lb.getI18nText('close', '关闭')
 	          )
 	        )
 	      );
@@ -36773,6 +36662,174 @@
 
 /***/ }),
 /* 313 */
+/***/ (function(module, exports, __webpack_require__) {
+
+	'use strict';
+	
+	Object.defineProperty(exports, "__esModule", {
+	  value: true
+	});
+	
+	var _const = __webpack_require__(215);
+	
+	function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
+	
+	var MAX_RECORDS = 10;
+	
+	var SORT_BY_POINTS = 'points';
+	var SORT_BY_LINES = 'lines';
+	var SORT_BY_DURATION = 'duration';
+	
+	var compareRecords = function compareRecords(a, b, sortBy) {
+	  if (sortBy === SORT_BY_LINES) {
+	    if (a.lines !== b.lines) {
+	      return b.lines - a.lines;
+	    }
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	  } else if (sortBy === SORT_BY_DURATION) {
+	    if (a.duration !== b.duration) {
+	      return a.duration - b.duration;
+	    }
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	  } else {
+	    if (a.points !== b.points) {
+	      return b.points - a.points;
+	    }
+	    if (a.lines !== b.lines) {
+	      return b.lines - a.lines;
+	    }
+	  }
+	  if (a.duration !== b.duration) {
+	    return a.duration - b.duration;
+	  }
+	  return b.date - a.date;
+	};
+	
+	var sortLeaderboard = function sortLeaderboard(leaderboard, sortBy) {
+	  return [].concat(_toConsumableArray(leaderboard)).sort(function (a, b) {
+	    return compareRecords(a, b, sortBy);
+	  });
+	};
+	
+	var getLeaderboard = function getLeaderboard() {
+	  try {
+	    var data = localStorage.getItem(_const.LeaderboardKey);
+	    if (!data) {
+	      return [];
+	    }
+	    var leaderboard = JSON.parse(data);
+	    return sortLeaderboard(leaderboard, SORT_BY_POINTS);
+	  } catch (e) {
+	    return [];
+	  }
+	};
+	
+	var saveLeaderboard = function saveLeaderboard(leaderboard) {
+	  try {
+	    localStorage.setItem(_const.LeaderboardKey, JSON.stringify(leaderboard));
+	  } catch (e) {
+	    // 保存失败时静默处理
+	  }
+	};
+	
+	var clearLeaderboard = function clearLeaderboard() {
+	  try {
+	    localStorage.removeItem(_const.LeaderboardKey);
+	  } catch (e) {
+	    // 清空失败时静默处理
+	  }
+	};
+	
+	var findInsertIndex = function findInsertIndex(leaderboard, newRecord) {
+	  for (var i = 0; i < leaderboard.length; i++) {
+	    if (compareRecords(newRecord, leaderboard[i], SORT_BY_POINTS) < 0) {
+	      return i;
+	    }
+	  }
+	  return leaderboard.length;
+	};
+	
+	var checkCanInsert = function checkCanInsert(leaderboard, points, clearLines, duration) {
+	  var newRecord = {
+	    points: points,
+	    lines: clearLines,
+	    duration: duration,
+	    date: Date.now()
+	  };
+	  var insertIndex = findInsertIndex(leaderboard, newRecord);
+	  return insertIndex < MAX_RECORDS ? insertIndex : -1;
+	};
+	
+	var insertRecord = function insertRecord(leaderboard, nickname, points, clearLines, duration) {
+	  if (!nickname.trim()) {
+	    return leaderboard;
+	  }
+	
+	  var newRecord = {
+	    nickname: nickname.trim(),
+	    points: points,
+	    lines: clearLines,
+	    duration: duration,
+	    date: Date.now()
+	  };
+	
+	  var newLeaderboard = [].concat(_toConsumableArray(leaderboard));
+	  var insertIndex = findInsertIndex(newLeaderboard, newRecord);
+	  newLeaderboard.splice(insertIndex, 0, newRecord);
+	
+	  if (newLeaderboard.length > MAX_RECORDS) {
+	    newLeaderboard = newLeaderboard.slice(0, MAX_RECORDS);
+	  }
+	
+	  saveLeaderboard(newLeaderboard);
+	  return newLeaderboard;
+	};
+	
+	var formatDuration = function formatDuration(seconds) {
+	  var mins = Math.floor(seconds / 60);
+	  var secs = seconds % 60;
+	  return mins + ':' + secs.toString().padStart(2, '0');
+	};
+	
+	var formatDate = function formatDate(date) {
+	  var d = new Date(date);
+	  var year = d.getFullYear();
+	  var month = (d.getMonth() + 1).toString().padStart(2, '0');
+	  var day = d.getDate().toString().padStart(2, '0');
+	  return year + '-' + month + '-' + day;
+	};
+	
+	var getI18nText = function getI18nText(key, defaultText) {
+	  return _const.i18n[key] ? _const.i18n[key][_const.lan] : defaultText;
+	};
+	
+	var useLeaderboard = function useLeaderboard() {
+	  return {
+	    MAX_RECORDS: MAX_RECORDS,
+	    SORT_BY_POINTS: SORT_BY_POINTS,
+	    SORT_BY_LINES: SORT_BY_LINES,
+	    SORT_BY_DURATION: SORT_BY_DURATION,
+	    getLeaderboard: getLeaderboard,
+	    saveLeaderboard: saveLeaderboard,
+	    clearLeaderboard: clearLeaderboard,
+	    sortLeaderboard: sortLeaderboard,
+	    findInsertIndex: findInsertIndex,
+	    checkCanInsert: checkCanInsert,
+	    insertRecord: insertRecord,
+	    formatDuration: formatDuration,
+	    formatDate: formatDate,
+	    getI18nText: getI18nText
+	  };
+	};
+	
+	exports.default = useLeaderboard;
+
+/***/ }),
+/* 314 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
