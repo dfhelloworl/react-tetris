@@ -62,6 +62,7 @@ const blankMatrix = (() => {
 const clearPoints = [100, 300, 700, 1500];
 
 const StorageKey = 'REACT_TETRIS';
+const LeaderboardKey = 'REACT_TETRIS_LEADERBOARD';
 
 const lastRecord = (() => { // 上一把的状态
   let data = localStorage.getItem(StorageKey);
@@ -118,6 +119,7 @@ module.exports = {
   blankMatrix,
   clearPoints,
   StorageKey,
+  LeaderboardKey,
   lastRecord,
   maxPoint,
   eachLines,

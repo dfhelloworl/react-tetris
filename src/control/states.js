@@ -41,11 +41,15 @@ const states = {
   // 自动下落setTimeout变量
   fallInterval: null,
 
+  // 游戏开始时间
+  startTime: null,
+
   // 游戏开始
   start: () => {
     if (music.start) {
       music.start();
     }
+    states.startTime = Date.now();
     const state = store.getState();
     states.dispatchPoints(0);
     store.dispatch(actions.speedRun(state.get('speedStart')));
@@ -197,6 +201,14 @@ const states = {
     if (point > 0 && point > store.getState().get('max')) {
       store.dispatch(actions.max(point));
     }
+  },
+
+  // 获取游戏时长（秒）
+  getDuration: () => {
+    if (!states.startTime) {
+      return 0;
+    }
+    return Math.floor((Date.now() - states.startTime) / 1000);
   },
 };
 
