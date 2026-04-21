@@ -7,10 +7,38 @@ import { LeaderboardKey, i18n, lan } from '../../unit/const';
 
 const MAX_RECORDS = 10;
 
+const compareRecords = (a, b) => {
+  if (a.points !== b.points) {
+    return b.points - a.points;
+  }
+  if (a.lines !== b.lines) {
+    return b.lines - a.lines;
+  }
+  if (a.duration !== b.duration) {
+    return a.duration - b.duration;
+  }
+  return b.date - a.date;
+};
+
+const sortLeaderboard = leaderboard => [...leaderboard].sort(compareRecords);
+
+const findInsertIndex = (leaderboard, newRecord) => {
+  for (let i = 0; i < leaderboard.length; i++) {
+    if (compareRecords(newRecord, leaderboard[i]) < 0) {
+      return i;
+    }
+  }
+  return leaderboard.length;
+};
+
 const getLeaderboard = () => {
   try {
     const data = localStorage.getItem(LeaderboardKey);
-    return data ? JSON.parse(data) : [];
+    if (!data) {
+      return [];
+    }
+    const leaderboard = JSON.parse(data);
+    return sortLeaderboard(leaderboard);
   } catch (e) {
     return [];
   }
@@ -64,21 +92,21 @@ export default class Leaderboard extends React.Component {
   }
 
   checkNewRecord() {
-    const { points, clearLines } = this.props;
+    const { points, clearLines, duration } = this.props;
     if (points === 0 && clearLines === 0) {
       return;
     }
 
     const leaderboard = getLeaderboard();
-    const insertIndex = leaderboard.findIndex(r => r.points < points);
-    if (insertIndex === -1) {
-      if (leaderboard.length < MAX_RECORDS) {
-        this.setState({
-          showInput: true,
-          newRecordIndex: leaderboard.length,
-        });
-      }
-    } else {
+    const newRecord = {
+      points,
+      lines: clearLines,
+      duration,
+      date: Date.now(),
+    };
+
+    const insertIndex = findInsertIndex(leaderboard, newRecord);
+    if (insertIndex < MAX_RECORDS) {
       this.setState({
         showInput: true,
         newRecordIndex: insertIndex,
@@ -107,12 +135,8 @@ export default class Leaderboard extends React.Component {
     };
 
     let newLeaderboard = [...leaderboard];
-    const insertIndex = newLeaderboard.findIndex(r => r.points < points);
-    if (insertIndex === -1) {
-      newLeaderboard.push(newRecord);
-    } else {
-      newLeaderboard.splice(insertIndex, 0, newRecord);
-    }
+    const insertIndex = findInsertIndex(newLeaderboard, newRecord);
+    newLeaderboard.splice(insertIndex, 0, newRecord);
 
     if (newLeaderboard.length > MAX_RECORDS) {
       newLeaderboard = newLeaderboard.slice(0, MAX_RECORDS);
